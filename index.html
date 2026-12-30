@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Helgi HomeCare — Layanan HomeCare &amp; Alkes v5.9</title>
+    <title>Helgi HomeCare — Layanan HomeCare &amp; Alkes v5.10</title>
 
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -423,7 +423,7 @@
                     <div class="flex flex-col items-center text-center mb-6">
                         <div id="login-brand-logo-wrap" class="w-20 h-20 rounded-[24px] bg-white dark:bg-slate-800 shadow-[0_12px_28px_rgba(0,188,228,0.22)] border border-slate-100 dark:border-slate-700 flex items-center justify-center p-2 mb-3.5 overflow-hidden float-slow"></div>
                         <h1 id="login-brand-name" class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">Helgi HomeCare</h1>
-                        <p id="login-brand-sub" class="text-xs font-semibold text-teal-600 dark:text-teal-400 mt-1">Layanan HomeCare &amp; Alkes v5.9</p>
+                        <p id="login-brand-sub" class="text-xs font-semibold text-teal-600 dark:text-teal-400 mt-1">Layanan HomeCare &amp; Alkes v5.10</p>
                     </div>
 
                     <!-- Switcher Masuk Akun vs Pengajuan Akun Staff -->
@@ -585,7 +585,7 @@
                         <div id="sidebar-brand-logo" class="w-11 h-11 rounded-2xl bg-white dark:bg-slate-800 flex items-center justify-center shadow-md shadow-cyan-500/15 border border-slate-200/70 dark:border-slate-700 shrink-0 p-1.5 overflow-hidden"></div>
                         <div class="min-w-0">
                             <span id="sidebar-brand-name" class="text-base font-extrabold tracking-tight bg-gradient-to-r from-[#00bce4] via-teal-600 to-emerald-600 dark:from-cyan-400 dark:via-teal-400 dark:to-emerald-400 bg-clip-text text-transparent block leading-tight truncate">Helgi HomeCare</span>
-                            <p id="sidebar-brand-sub" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 tracking-wide truncate">Layanan HomeCare &amp; Alkes v5.9</p>
+                            <p id="sidebar-brand-sub" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 tracking-wide truncate">Layanan HomeCare &amp; Alkes v5.10</p>
                         </div>
                     </div>
                     <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Tutup Menu">
@@ -2343,17 +2343,23 @@
         </div>
     </div>
 
-    <!-- MODAL 2: CATAT MUTASI GUDANG (ADMIN) -->
+    <!-- MODAL 2: CATAT MUTASI GUDANG (ADMIN — MULTI-ITEM SATUAN + PAKET v5.10) -->
     <div id="mutation-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-xl shadow-2xl overflow-hidden">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-2xl shadow-2xl overflow-hidden">
             <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                <h3 class="text-base font-bold text-slate-900 dark:text-white">Catat Mutasi &amp; Distribusi Paket</h3>
-                <button onclick="closeModalById('mutation-modal')" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white">Catat Mutasi &amp; Distribusi Paket</h3>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Pilih beberapa obat satuan sekaligus ke daftar, lalu simpan dalam 1x klik</p>
+                </div>
+                <button onclick="closeModalById('mutation-modal')" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-            <form onsubmit="handleMutationSubmit(event)" class="p-6 space-y-4 max-h-[84vh] overflow-y-auto">
+            <form onsubmit="handleMutationSubmit(event)" class="p-5 sm:p-6 space-y-4 max-h-[85vh] overflow-y-auto">
                 <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 gap-1">
-                    <button type="button" id="mut-mode-single-btn" onclick="setMutationMode('SINGLE')" class="py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-teal-700 shadow-sm">Satuan (1 Item)</button>
-                    <button type="button" id="mut-mode-pkg-btn" onclick="setMutationMode('PACKAGE')" class="py-2 rounded-lg text-xs font-semibold text-slate-500">Paket Obat (Multi-Item)</button>
+                    <button type="button" id="mut-mode-single-btn" onclick="setMutationMode('SINGLE')" class="py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-teal-700 shadow-sm inline-flex items-center justify-center gap-1.5">
+                        <span>Obat Satuan (Multi-Item)</span>
+                        <span id="mut-batch-tab-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-600 text-white">0</span>
+                    </button>
+                    <button type="button" id="mut-mode-pkg-btn" onclick="setMutationMode('PACKAGE')" class="py-2 rounded-lg text-xs font-semibold text-slate-500">Paket Obat (Template)</button>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold mb-1.5">Jenis Transaksi *</label>
@@ -2365,17 +2371,56 @@
                         <option value="OUT">Barang Keluar Langsung dari Gudang (-)</option>
                     </select>
                 </div>
-                <div id="mut-agent-wrapper" class="hidden space-y-3 p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200/70">
+                <div id="mut-agent-wrapper" class="hidden space-y-3 p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200/70 dark:border-teal-800/60">
                     <div class="flex items-center justify-between"><label class="text-xs font-bold text-teal-800 dark:text-teal-300">Pilih Agent *</label><button type="button" onclick="openAgentModal()" class="text-[11px] font-bold text-teal-600">+ Tambah Agent</button></div>
-                    <select id="mut-agent-id" onchange="onMutationAgentOrSourceChange()" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-teal-200 text-sm"></select>
+                    <select id="mut-agent-id" onchange="onMutationAgentOrSourceChange()" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-teal-200 dark:border-slate-700 text-sm font-semibold"></select>
                     <div id="mut-source-wrapper" class="hidden grid grid-cols-2 gap-2">
-                        <label class="cursor-pointer"><input type="radio" name="mut-stock-source" value="AGENT" checked onchange="onMutationAgentOrSourceChange()" class="peer sr-only"><div class="p-2 rounded-xl border border-slate-200 bg-white dark:bg-slate-900 peer-checked:border-teal-500 peer-checked:bg-teal-100/70 text-center text-xs font-bold">Stok di Agent</div></label>
-                        <label class="cursor-pointer"><input type="radio" name="mut-stock-source" value="GUDANG" onchange="onMutationAgentOrSourceChange()" class="peer sr-only"><div class="p-2 rounded-xl border border-slate-200 bg-white dark:bg-slate-900 peer-checked:border-teal-500 peer-checked:bg-teal-100/70 text-center text-xs font-bold">Langsung Gudang</div></label>
+                        <label class="cursor-pointer"><input type="radio" name="mut-stock-source" value="AGENT" checked onchange="onMutationAgentOrSourceChange()" class="peer sr-only"><div class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 peer-checked:border-teal-500 peer-checked:bg-teal-100/70 dark:peer-checked:bg-teal-950/70 text-center text-xs font-bold">Stok di Agent</div></label>
+                        <label class="cursor-pointer"><input type="radio" name="mut-stock-source" value="GUDANG" onchange="onMutationAgentOrSourceChange()" class="peer sr-only"><div class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 peer-checked:border-teal-500 peer-checked:bg-teal-100/70 dark:peer-checked:bg-teal-950/70 text-center text-xs font-bold">Langsung Gudang</div></label>
                     </div>
                 </div>
-                <div id="mut-single-section" class="space-y-4">
-                    <div><label class="block text-xs font-semibold mb-1.5">Pilih Obat / Alat Medis *</label><select id="mut-item-id" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></select></div>
-                    <div class="w-full sm:w-1/2"><label class="block text-xs font-semibold mb-1.5">Jumlah Unit *</label><input type="number" id="mut-qty" min="1" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></div>
+                <div id="mut-single-section" class="space-y-3.5">
+                    <!-- Picker Obat Satuan + Search Cepat + Tambah ke Daftar -->
+                    <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label class="text-xs font-bold text-slate-700 dark:text-slate-200">Pilih Obat / Alat Medis *</label>
+                            <span id="mut-item-stock-hint" class="text-[11px] font-bold text-teal-600 dark:text-teal-400"></span>
+                        </div>
+                        <div class="relative">
+                            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input type="text" id="mut-item-search" oninput="renderMutationItemOptions(true)" placeholder="Cari cepat nama obat / SKU / kategori..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500/35">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+                            <div class="sm:col-span-6">
+                                <select id="mut-item-id" onchange="updateMutationItemStockHint()" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold"></select>
+                            </div>
+                            <div class="sm:col-span-3">
+                                <div class="inline-flex w-full items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden">
+                                    <button type="button" onclick="stepInputQty('mut-qty', -1)" class="w-9 h-10 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"><i data-lucide="minus" class="w-3.5 h-3.5"></i></button>
+                                    <input type="number" id="mut-qty" min="1" value="1" onkeydown="if(event.key==='Enter'){event.preventDefault(); addSelectedItemToMutBatch();}" class="w-full min-w-0 h-10 text-center text-sm font-extrabold bg-transparent focus:outline-none">
+                                    <button type="button" onclick="stepInputQty('mut-qty', 1)" class="w-9 h-10 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+                                </div>
+                            </div>
+                            <div class="sm:col-span-3">
+                                <button type="button" onclick="addSelectedItemToMutBatch()" class="w-full h-10 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 active:scale-95 text-white text-xs font-extrabold inline-flex items-center justify-center gap-1.5 shadow-sm transition-all">
+                                    <i data-lucide="plus-circle" class="w-4 h-4"></i> Tambah
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Keranjang / Daftar Obat Satuan Terpilih (Multi-Item Batch) -->
+                    <div id="mut-batch-box" class="rounded-2xl border border-slate-200/90 dark:border-slate-700/80 overflow-hidden bg-white dark:bg-slate-900/70">
+                        <div class="px-3.5 py-2.5 bg-gradient-to-r from-teal-50/80 via-cyan-50/50 to-transparent dark:from-teal-950/40 dark:to-transparent border-b border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <i data-lucide="shopping-cart" class="w-4 h-4 text-teal-600 shrink-0"></i>
+                                <span class="text-xs font-extrabold text-slate-800 dark:text-white">Daftar Obat Dipilih</span>
+                                <span id="mut-batch-summary" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">0 item &bull; 0 unit</span>
+                            </div>
+                            <button type="button" id="mut-batch-clear-btn" onclick="clearMutBatchItems()" class="hidden text-[11px] font-bold text-rose-600 hover:underline shrink-0">Kosongkan</button>
+                        </div>
+                        <div id="mut-batch-list" class="max-h-52 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800"></div>
+                    </div>
                 </div>
                 <div id="mut-pkg-section" class="hidden space-y-3">
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -2385,14 +2430,14 @@
                     <div id="mut-pkg-preview" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/50 p-3 space-y-2"></div>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    <div><label class="block text-xs font-semibold mb-1">Tanggal *</label><input type="date" id="mut-date" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 text-xs"></div>
-                    <div><label class="block text-xs font-semibold mb-1">Jam *</label><input type="time" id="mut-time" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 text-xs"></div>
-                    <div class="col-span-2 sm:col-span-1"><label class="block text-xs font-semibold mb-1">Petugas *</label><input type="text" id="mut-staff" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 text-xs"></div>
+                    <div><label class="block text-xs font-semibold mb-1">Tanggal *</label><input type="date" id="mut-date" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"></div>
+                    <div><label class="block text-xs font-semibold mb-1">Jam *</label><input type="time" id="mut-time" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"></div>
+                    <div class="col-span-2 sm:col-span-1"><label class="block text-xs font-semibold mb-1">Petugas *</label><input type="text" id="mut-staff" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"></div>
                 </div>
-                <div><label class="block text-xs font-semibold mb-1">Keterangan / No. Faktur *</label><input type="text" id="mut-note" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 text-sm"></div>
+                <div><label class="block text-xs font-semibold mb-1">Keterangan / No. Faktur *</label><input type="text" id="mut-note" required placeholder="Contoh: Restock faktur #012 / Distribusi harian perawat" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></div>
                 <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-2.5">
-                    <button type="button" onclick="closeModalById('mutation-modal')" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold">Batal</button>
-                    <button type="submit" id="mut-submit-btn" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white text-xs font-bold shadow-md">Simpan Transaksi</button>
+                    <button type="button" onclick="closeModalById('mutation-modal')" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">Batal</button>
+                    <button type="submit" id="mut-submit-btn" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white text-xs font-bold shadow-md inline-flex items-center gap-1.5">Simpan Transaksi</button>
                 </div>
             </form>
         </div>
@@ -3060,6 +3105,7 @@
         let activeDashAgentCatFilter = 'ALL';
         let activeUserFilter = 'ALL';
         let mutationMode = 'SINGLE';
+        let mutBatchItems = []; // [{ itemId, qty }] — keranjang multi-item modal Catat Mutasi (v5.10)
         let selectedCatColor = 'teal';
         let selectedCatIcon = 'pill';
         let confirmCallback = null;
@@ -3635,7 +3681,7 @@
             sessionStorage.removeItem(STORAGE_KEYS.SESSION_SNAPSHOT);
             items = []; categories = []; agents = []; agentStocks = [];
             mutations = []; packages = []; customers = []; receipts = []; prescriptions = []; usersList = []; usageCartPackages = [];
-            usageCart = []; receiptLines = []; receiptLinkedMutations = []; cancelModalDraftItems = []; cartSelectedItemId = ''; lastSubmittedUsagePayload = null;
+            usageCart = []; mutBatchItems = []; receiptLines = []; receiptLinkedMutations = []; cancelModalDraftItems = []; cartSelectedItemId = ''; lastSubmittedUsagePayload = null;
             // Pastikan tidak ada sisa cache sensitif di localStorage saat logout
             if (isCloudMode()) {
                 Object.keys(STORAGE_KEYS).forEach(k => {
@@ -9957,24 +10003,256 @@
                 }).join('');
         }
 
-        // MUTATION MODAL (ADMIN)
+        // MUTATION MODAL (ADMIN — MULTI-ITEM SATUAN + TEMPLATE PAKET v5.10)
+        function getMutationModalContext() {
+            const type = document.getElementById('mut-type')?.value || 'IN';
+            const agentId = ['AGENT_IN', 'AGENT_USE', 'AGENT_RETURN'].includes(type) ? (document.getElementById('mut-agent-id')?.value || '') : '';
+            const stockSource = type === 'AGENT_USE'
+                ? ((document.querySelector('input[name="mut-stock-source"]:checked') || {}).value || 'AGENT')
+                : 'GUDANG';
+            const usesAgentStock = (type === 'AGENT_RETURN') || (type === 'AGENT_USE' && stockSource === 'AGENT');
+            const needsStockCheck = type !== 'IN';
+            return { type, agentId, stockSource, usesAgentStock, needsStockCheck };
+        }
+
+        function getMutationItemRealStock(itemId, ctxOpt = null) {
+            const ctx = ctxOpt || getMutationModalContext();
+            if (ctx.usesAgentStock) return getAgentItemQty(ctx.agentId, itemId);
+            const it = items.find(i => i.id === itemId);
+            return it ? (Number(it.stock) || 0) : 0;
+        }
+
+        function getMutationItemQtyInBatch(itemId) {
+            const row = mutBatchItems.find(x => x.itemId === itemId);
+            return row ? (Number(row.qty) || 0) : 0;
+        }
+
+        function getMutationItemVirtualAvail(itemId, ctxOpt = null) {
+            const ctx = ctxOpt || getMutationModalContext();
+            if (!ctx.needsStockCheck) return Infinity;
+            return Math.max(0, getMutationItemRealStock(itemId, ctx) - getMutationItemQtyInBatch(itemId));
+        }
+
+        function renderMutationItemOptions(preserveSelection = true, forcedItemId = null) {
+            const sel = document.getElementById('mut-item-id');
+            if (!sel) return;
+            const prevVal = forcedItemId !== null ? forcedItemId : (preserveSelection ? sel.value : '');
+            const q = (document.getElementById('mut-item-search')?.value || '').toLowerCase().trim();
+            const ctx = getMutationModalContext();
+
+            const filtered = items.filter(it => {
+                if (!q) return true;
+                return (it.name || '').toLowerCase().includes(q)
+                    || (it.sku || '').toLowerCase().includes(q)
+                    || (it.category || '').toLowerCase().includes(q);
+            }).sort((a, b) => {
+                if (ctx.usesAgentStock) {
+                    const sa = getAgentItemQty(ctx.agentId, a.id);
+                    const sb = getAgentItemQty(ctx.agentId, b.id);
+                    if ((sb > 0) !== (sa > 0)) return sb > 0 ? 1 : -1;
+                }
+                return (a.name || '').localeCompare(b.name || '');
+            });
+
+            if (filtered.length === 0) {
+                sel.innerHTML = `<option value="">-- Tidak ada obat cocok --</option>`;
+            } else {
+                sel.innerHTML = filtered.map(it => {
+                    const realSt = getMutationItemRealStock(it.id, ctx);
+                    const inBatch = getMutationItemQtyInBatch(it.id);
+                    const srcLbl = ctx.usesAgentStock ? 'Stok Agent' : 'Gudang';
+                    const extra = inBatch > 0 ? ` • di daftar: ${inBatch}` : '';
+                    return `<option value="${escapeHtml(it.id)}">${escapeHtml(it.name)} (${srcLbl}: ${realSt} ${escapeHtml(it.unit)}${extra})</option>`;
+                }).join('');
+                if (prevVal && filtered.some(it => it.id === prevVal)) {
+                    sel.value = prevVal;
+                }
+            }
+            updateMutationItemStockHint();
+        }
+
+        function updateMutationItemStockHint() {
+            const hintEl = document.getElementById('mut-item-stock-hint');
+            const sel = document.getElementById('mut-item-id');
+            if (!hintEl || !sel) return;
+            const itemId = sel.value;
+            const it = items.find(i => i.id === itemId);
+            if (!it) { hintEl.textContent = ''; return; }
+            const ctx = getMutationModalContext();
+            const realSt = getMutationItemRealStock(itemId, ctx);
+            const inBatch = getMutationItemQtyInBatch(itemId);
+            const srcLbl = ctx.usesAgentStock ? 'Stok Agent' : 'Stok Gudang';
+            if (!ctx.needsStockCheck) {
+                hintEl.className = 'text-[11px] font-bold text-emerald-600 dark:text-emerald-400';
+                hintEl.textContent = `${srcLbl} saat ini: ${realSt} ${it.unit}${inBatch > 0 ? ` (+${inBatch} di daftar)` : ''}`;
+            } else {
+                const sisa = Math.max(0, realSt - inBatch);
+                hintEl.className = sisa > 0 ? 'text-[11px] font-bold text-teal-600 dark:text-teal-400' : 'text-[11px] font-bold text-rose-600';
+                hintEl.textContent = `${srcLbl} tersedia: ${sisa} ${it.unit}${inBatch > 0 ? ` (dari ${realSt})` : ''}`;
+            }
+        }
+
+        function addSelectedItemToMutBatch() {
+            const itemId = document.getElementById('mut-item-id')?.value || '';
+            const it = items.find(i => i.id === itemId);
+            if (!it) { showToast('Pilih obat/alkes terlebih dahulu.', 'error'); return; }
+            const ctx = getMutationModalContext();
+            if (['AGENT_IN', 'AGENT_USE', 'AGENT_RETURN'].includes(ctx.type) && !ctx.agentId) {
+                showToast('Pilih Agent terlebih dahulu.', 'error');
+                return;
+            }
+            const qty = Math.max(1, parseInt(document.getElementById('mut-qty')?.value, 10) || 1);
+            if (ctx.needsStockCheck) {
+                const avail = getMutationItemVirtualAvail(itemId, ctx);
+                if (qty > avail) {
+                    const srcLbl = ctx.usesAgentStock ? 'di tangan agent' : 'di gudang';
+                    showToast(`Stok "${it.name}" ${srcLbl} tidak cukup! Sisa tersedia: ${avail} ${it.unit}.`, 'error');
+                    return;
+                }
+            }
+            const existing = mutBatchItems.find(x => x.itemId === itemId);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                mutBatchItems.push({ itemId, qty });
+            }
+            document.getElementById('mut-qty').value = '1';
+            const sEl = document.getElementById('mut-item-search');
+            if (sEl && sEl.value) sEl.value = '';
+            renderMutationItemOptions(true);
+            renderMutBatchList();
+            showToast(`+${qty} ${it.unit} ${it.name} masuk daftar.`, 'success');
+        }
+
+        function stepMutBatchQty(idx, delta) {
+            const entry = mutBatchItems[idx];
+            if (!entry) return;
+            const next = (Number(entry.qty) || 1) + delta;
+            if (next <= 0) {
+                removeMutBatchItem(idx);
+                return;
+            }
+            updateMutBatchQty(idx, next);
+        }
+
+        function updateMutBatchQty(idx, rawVal) {
+            const entry = mutBatchItems[idx];
+            if (!entry) return;
+            const next = Math.max(1, parseInt(rawVal, 10) || 1);
+            const ctx = getMutationModalContext();
+            const it = items.find(i => i.id === entry.itemId);
+            if (ctx.needsStockCheck) {
+                const realSt = getMutationItemRealStock(entry.itemId, ctx);
+                if (next > realSt) {
+                    showToast(`Maksimal stok "${it ? it.name : ''}" tersedia: ${realSt} ${it ? it.unit : ''}.`, 'error');
+                    renderMutBatchList();
+                    return;
+                }
+            }
+            entry.qty = next;
+            renderMutationItemOptions(true);
+            renderMutBatchList();
+        }
+
+        function removeMutBatchItem(idx) {
+            mutBatchItems.splice(idx, 1);
+            renderMutationItemOptions(true);
+            renderMutBatchList();
+        }
+
+        function clearMutBatchItems() {
+            mutBatchItems = [];
+            renderMutationItemOptions(true);
+            renderMutBatchList();
+        }
+
+        function updateMutationSubmitButtonLabel() {
+            const btn = document.getElementById('mut-submit-btn');
+            if (!btn || btn.dataset.busy === '1') return;
+            if (mutationMode === 'SINGLE' && mutBatchItems.length > 0) {
+                const totalUnits = mutBatchItems.reduce((s, x) => s + (Number(x.qty) || 0), 0);
+                btn.textContent = `Simpan Transaksi (${mutBatchItems.length} Item • ${totalUnits} Unit)`;
+            } else if (mutationMode === 'PACKAGE') {
+                const pkgQty = Math.max(1, Number(document.getElementById('mut-pkg-qty')?.value) || 1);
+                btn.textContent = `Simpan ${pkgQty} Paket`;
+            } else {
+                btn.textContent = 'Simpan Transaksi';
+            }
+        }
+
+        function renderMutBatchList() {
+            const listEl = document.getElementById('mut-batch-list');
+            const sumEl = document.getElementById('mut-batch-summary');
+            const clearBtn = document.getElementById('mut-batch-clear-btn');
+            const tabBadge = document.getElementById('mut-batch-tab-badge');
+            if (!listEl) return;
+
+            const totalUnits = mutBatchItems.reduce((s, x) => s + (Number(x.qty) || 0), 0);
+            if (sumEl) sumEl.textContent = `${mutBatchItems.length} item • ${totalUnits} unit`;
+            if (clearBtn) clearBtn.classList.toggle('hidden', mutBatchItems.length === 0);
+            if (tabBadge) {
+                tabBadge.textContent = String(mutBatchItems.length);
+                tabBadge.classList.toggle('hidden', mutBatchItems.length === 0);
+            }
+
+            if (mutBatchItems.length === 0) {
+                listEl.innerHTML = `<div class="px-4 py-5 text-center text-xs text-slate-400">
+                    Daftar masih kosong. Pilih obat di atas lalu klik <strong class="text-teal-600">+ Tambah</strong> untuk input banyak obat sekaligus.<br>
+                    <span class="text-[10px]">(Jika hanya input 1 obat, Anda juga bisa langsung klik <strong>Simpan Transaksi</strong>.)</span>
+                </div>`;
+                updateMutationSubmitButtonLabel();
+                return;
+            }
+
+            const ctx = getMutationModalContext();
+            listEl.innerHTML = mutBatchItems.map((entry, idx) => {
+                const it = items.find(i => i.id === entry.itemId);
+                const name = it ? it.name : entry.itemId;
+                const unit = it ? it.unit : 'Unit';
+                const cat = it ? it.category : '-';
+                const realSt = getMutationItemRealStock(entry.itemId, ctx);
+                const overStock = ctx.needsStockCheck && entry.qty > realSt;
+                const srcLbl = ctx.usesAgentStock ? 'Stok Agent' : 'Gudang';
+                return `
+                <div class="px-3.5 py-2.5 flex items-center justify-between gap-2.5 ${overStock ? 'bg-rose-50/70 dark:bg-rose-950/30' : 'hover:bg-slate-50/70 dark:hover:bg-slate-800/40'}">
+                    <div class="min-w-0 flex-1">
+                        <p class="text-xs font-bold text-slate-900 dark:text-white truncate">${idx + 1}. ${escapeHtml(name)}</p>
+                        <p class="text-[10px] ${overStock ? 'text-rose-600 font-bold' : 'text-slate-500'}">
+                            ${escapeHtml(cat)} &bull; ${overStock ? `⚠ Melebihi ${srcLbl} (sisa ${realSt} ${escapeHtml(unit)})` : `${srcLbl}: ${realSt} ${escapeHtml(unit)}`}
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="stepMutBatchQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 flex items-center justify-center"><i data-lucide="minus" class="w-3 h-3"></i></button>
+                        <input type="number" min="1" value="${entry.qty}" onchange="updateMutBatchQty(${idx}, this.value)" class="w-12 h-7 text-center text-xs font-extrabold rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        <button type="button" onclick="stepMutBatchQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 flex items-center justify-center"><i data-lucide="plus" class="w-3 h-3"></i></button>
+                        <span class="text-[10px] font-semibold text-slate-400 w-9 truncate text-center">${escapeHtml(unit)}</span>
+                        <button type="button" onclick="removeMutBatchItem(${idx})" class="w-7 h-7 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50 flex items-center justify-center" title="Hapus dari daftar"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                </div>`;
+            }).join('');
+            renderLucideIcons(listEl);
+            updateMutationSubmitButtonLabel();
+        }
+
         function openMutationModal(defaultType = 'IN', itemId = null, agentId = null, mode = 'SINGLE', pkgId = null) {
             if (!isAdmin()) return;
+            mutBatchItems = [];
             document.getElementById('mut-type').value = defaultType;
             document.getElementById('mut-date').value = todayStr();
             document.getElementById('mut-time').value = nowTimeStr();
             document.getElementById('mut-staff').value = currentSession ? currentSession.fullName : 'Administrator';
             document.getElementById('mut-note').value = '';
             document.getElementById('mut-qty').value = '1';
+            const searchEl = document.getElementById('mut-item-search');
+            if (searchEl) searchEl.value = '';
             document.getElementById('mut-agent-id').innerHTML = agents.map(a => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.name)}</option>`).join('');
             if (agentId) document.getElementById('mut-agent-id').value = agentId;
-            document.getElementById('mut-item-id').innerHTML = items.map(i => `<option value="${escapeHtml(i.id)}">${escapeHtml(i.name)} (Gudang: ${i.stock} ${escapeHtml(i.unit)})</option>`).join('');
-            if (itemId) document.getElementById('mut-item-id').value = itemId;
             document.getElementById('mut-pkg-id').innerHTML = packages.filter(p => p.status !== 'Nonaktif').map(p => `<option value="${escapeHtml(p.id)}">[${escapeHtml(p.code)}] ${escapeHtml(p.name)}</option>`).join('');
             if (pkgId) document.getElementById('mut-pkg-id').value = pkgId;
             setMutationMode(mode);
-            onMutationTypeChange();
+            onMutationTypeChange(itemId);
             openModalById('mutation-modal');
+            renderLucideIcons(document.getElementById('mutation-modal'));
         }
 
         function setMutationMode(mode) {
@@ -9982,18 +10260,39 @@
             const isPkg = mode === 'PACKAGE';
             document.getElementById('mut-single-section').classList.toggle('hidden', isPkg);
             document.getElementById('mut-pkg-section').classList.toggle('hidden', !isPkg);
-            document.getElementById('mut-mode-single-btn').className = !isPkg ? 'py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-teal-700 shadow-sm' : 'py-2 rounded-lg text-xs font-semibold text-slate-500';
-            document.getElementById('mut-mode-pkg-btn').className = isPkg ? 'py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-fuchsia-700 shadow-sm' : 'py-2 rounded-lg text-xs font-semibold text-slate-500';
+            document.getElementById('mut-mode-single-btn').className = !isPkg
+                ? 'py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-teal-700 shadow-sm inline-flex items-center justify-center gap-1.5'
+                : 'py-2 rounded-lg text-xs font-semibold text-slate-500 inline-flex items-center justify-center gap-1.5';
+            document.getElementById('mut-mode-pkg-btn').className = isPkg
+                ? 'py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-fuchsia-700 shadow-sm'
+                : 'py-2 rounded-lg text-xs font-semibold text-slate-500';
             if (isPkg) renderMutationPackagePreview();
+            else {
+                renderMutationItemOptions(true);
+                renderMutBatchList();
+            }
+            updateMutationSubmitButtonLabel();
         }
 
-        function onMutationTypeChange() {
+        function onMutationTypeChange(forcedItemId = null) {
             const t = document.getElementById('mut-type').value;
             document.getElementById('mut-agent-wrapper').classList.toggle('hidden', !['AGENT_IN', 'AGENT_USE', 'AGENT_RETURN'].includes(t));
             document.getElementById('mut-source-wrapper').classList.toggle('hidden', t !== 'AGENT_USE');
-            if (mutationMode === 'PACKAGE') renderMutationPackagePreview();
+            if (mutationMode === 'PACKAGE') {
+                renderMutationPackagePreview();
+            } else {
+                renderMutationItemOptions(true, forcedItemId);
+                renderMutBatchList();
+            }
         }
-        function onMutationAgentOrSourceChange() { if (mutationMode === 'PACKAGE') renderMutationPackagePreview(); }
+        function onMutationAgentOrSourceChange() {
+            if (mutationMode === 'PACKAGE') {
+                renderMutationPackagePreview();
+            } else {
+                renderMutationItemOptions(true);
+                renderMutBatchList();
+            }
+        }
 
         function renderMutationPackagePreview() {
             const pkg = packages.find(p => p.id === document.getElementById('mut-pkg-id').value);
@@ -10002,7 +10301,7 @@
             const agId = document.getElementById('mut-agent-id').value;
             const src = (document.querySelector('input[name="mut-stock-source"]:checked') || {}).value || 'AGENT';
             const box = document.getElementById('mut-pkg-preview');
-            if (!pkg) { box.innerHTML = `<p class="text-xs text-slate-400">Belum ada paket aktif.</p>`; return; }
+            if (!pkg) { box.innerHTML = `<p class="text-xs text-slate-400">Belum ada paket aktif.</p>`; updateMutationSubmitButtonLabel(); return; }
             box.innerHTML = (pkg.items || []).map(pi => {
                 const need = (Number(pi.qty) || 1) * qty;
                 const it = items.find(i => i.id === pi.itemId);
@@ -10010,6 +10309,7 @@
                 const ok = t === 'IN' || avail >= need;
                 return `<div class="flex justify-between text-xs"><span>${escapeHtml(pi.itemName)} (${need})</span><strong class="${ok ? 'text-emerald-600' : 'text-rose-600'}">Stok: ${avail}</strong></div>`;
             }).join('');
+            updateMutationSubmitButtonLabel();
         }
 
         function applyMutationOfflineAtomic(raw, m) {
@@ -10039,29 +10339,68 @@
 
         async function handleMutationSubmit(e) {
             e.preventDefault();
-            const type = document.getElementById('mut-type').value;
+            const ctx = getMutationModalContext();
+            const { type, agentId: agId, stockSource } = ctx;
             const date = document.getElementById('mut-date').value;
             const time = document.getElementById('mut-time').value;
             const staff = document.getElementById('mut-staff').value.trim();
             const note = document.getElementById('mut-note').value.trim();
-            const agId = ['AGENT_IN', 'AGENT_USE', 'AGENT_RETURN'].includes(type) ? document.getElementById('mut-agent-id').value : '';
             const agObj = agents.find(a => a.id === agId);
-            const stockSource = type === 'AGENT_USE' ? ((document.querySelector('input[name="mut-stock-source"]:checked') || {}).value || 'AGENT') : 'GUDANG';
+
+            if (['AGENT_IN', 'AGENT_USE', 'AGENT_RETURN'].includes(type) && !agId) {
+                showToast('Pilih Agent terlebih dahulu.', 'error');
+                return;
+            }
 
             let list = [];
             if (mutationMode === 'SINGLE') {
-                list.push({ id: 'mut-' + Date.now(), date, time, monthKey: date.slice(0, 7), timestamp: `${date}T${time}:00`, type, itemId: document.getElementById('mut-item-id').value, qty: Math.max(1, Number(document.getElementById('mut-qty').value) || 1), agentId: agId, agentName: agObj ? agObj.name : '', stockSource, note, staff });
+                let rowsToSave = mutBatchItems.map(x => ({ itemId: x.itemId, qty: Math.max(1, Number(x.qty) || 1) }));
+                // Smart Auto-Commit: jika daftar kosong, langsung ambil item yg sedang dipilih di dropdown
+                if (rowsToSave.length === 0) {
+                    const selItemId = document.getElementById('mut-item-id')?.value || '';
+                    if (!selItemId) { showToast('Pilih minimal 1 obat/alkes terlebih dahulu.', 'error'); return; }
+                    rowsToSave.push({ itemId: selItemId, qty: Math.max(1, parseInt(document.getElementById('mut-qty')?.value, 10) || 1) });
+                }
+                // Validasi stok seluruh item sebelum dikirim ke backend
+                if (ctx.needsStockCheck) {
+                    for (const row of rowsToSave) {
+                        const it = items.find(i => i.id === row.itemId);
+                        const avail = getMutationItemRealStock(row.itemId, ctx);
+                        if (row.qty > avail) {
+                            const srcLbl = ctx.usesAgentStock ? 'di tangan agent' : 'di gudang';
+                            showToast(`Stok "${it ? it.name : row.itemId}" ${srcLbl} tidak cukup (butuh ${row.qty}, sisa ${avail}).`, 'error');
+                            renderMutBatchList();
+                            return;
+                        }
+                    }
+                }
+                const tsBase = Date.now();
+                list = rowsToSave.map((row, idx) => ({
+                    id: `mut-${tsBase}-${idx}-${Math.floor(Math.random() * 999)}`,
+                    date, time, monthKey: date.slice(0, 7), timestamp: `${date}T${time}:00`,
+                    type, itemId: row.itemId, qty: row.qty,
+                    agentId: agId, agentName: agObj ? agObj.name : '',
+                    stockSource, note, staff
+                }));
             } else {
                 const pkg = packages.find(p => p.id === document.getElementById('mut-pkg-id').value);
                 const pkgQty = Math.max(1, Number(document.getElementById('mut-pkg-qty').value) || 1);
                 if (!pkg) { showToast('Pilih paket obat.', 'error'); return; }
-                list = (pkg.items || []).map((pi, i) => ({ id: `mut-${Date.now()}-${i}`, date, time, monthKey: date.slice(0, 7), timestamp: `${date}T${time}:00`, type, itemId: pi.itemId, qty: (Number(pi.qty) || 1) * pkgQty, agentId: agId, agentName: agObj ? agObj.name : '', stockSource, note: `[PKT:${pkg.id}:${pkgQty}x ${pkg.name}] ${note}`, staff }));
+                const tsBase = Date.now();
+                list = (pkg.items || []).map((pi, i) => ({
+                    id: `mut-${tsBase}-${i}-${Math.floor(Math.random() * 999)}`,
+                    date, time, monthKey: date.slice(0, 7), timestamp: `${date}T${time}:00`,
+                    type, itemId: pi.itemId, qty: (Number(pi.qty) || 1) * pkgQty,
+                    agentId: agId, agentName: agObj ? agObj.name : '',
+                    stockSource, note: `[PKT:${pkg.id}:${pkgQty}x ${pkg.name}] ${note}`, staff
+                }));
             }
 
+            const totalUnits = list.reduce((s, m) => s + (Number(m.qty) || 0), 0);
             const btn = document.getElementById('mut-submit-btn');
             await withSubmitLock(btn, async () => {
                 if (isCloudMode()) {
-                    await cloudDispatch({ action: 'recordBatchMutation', mutations: list }, 'Transaksi mutasi berhasil dicatat!');
+                    await cloudDispatch({ action: 'recordBatchMutation', mutations: list }, `${list.length} item (${totalUnits} unit) mutasi berhasil dicatat!`);
                 } else {
                     const raw = loadDemoOfflineDataRaw();
                     try { list.forEach(m => applyMutationOfflineAtomic(raw, m)); } catch (err) { showToast(err.message, 'error'); return; }
@@ -10069,8 +10408,9 @@
                     saveDemoOfflineKey(STORAGE_KEYS.DEMO_ASTOCKS, raw.agentStocks);
                     saveDemoOfflineKey(STORAGE_KEYS.DEMO_MUTS, raw.mutations);
                     applyDataPayload(raw, currentSession.role);
-                    showToast('Transaksi dicatat (Mode Lokal)!', 'success');
+                    showToast(`${list.length} item (${totalUnits} unit) mutasi dicatat (Mode Lokal)!`, 'success');
                 }
+                mutBatchItems = [];
                 closeModalById('mutation-modal');
                 renderAll();
             });
